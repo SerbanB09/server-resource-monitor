@@ -41,7 +41,7 @@ public class Location {
 
         public Location build() throws LocationException {
             if (country == null || country.equals("")) {
-                throw new LocationException("Location Exception: Country is missing.");
+                throw new LocationException("LocationException: Country is missing.");
             }
             return new Location(this);
         }

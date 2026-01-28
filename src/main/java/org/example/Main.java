@@ -22,7 +22,7 @@ public class Main {
 
                     if (parts[0].equals("ADD SERVER")) {
                         try {
-                            User owner;
+                            User owner = null;
                             String name = parts[9], role = parts[10], email = parts[11], department = parts[12];
 
                             if (role.equals("Admin")) {
@@ -51,9 +51,9 @@ public class Main {
                             Server server = serverBuilder.build();
 
                             Database.getInstance().addServer(server);
-                            writer.println("ADD SERVER " + server.getIpAddress() + ": " + server.getStatus());
+                            writer.println("ADD SERVER: " + server.getIpAddress() + ": " + server.getStatus());
                         } catch (LocationException | UserException | MissingIpAddressException e) {
-                            writer.println("ADD SERVER: " + e.getMessage() + " # line no: " + lineNumber);
+                            writer.println("ADD SERVER: " + e.getMessage() + " ## line no: " + lineNumber);
                         }
                     }
                 }
