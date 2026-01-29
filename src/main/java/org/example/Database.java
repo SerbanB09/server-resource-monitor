@@ -43,4 +43,37 @@ public class Database {
             this.resourceGroups.addAll(resourceGroups);
         }
     }
+    public ResourceGroup findResourceGroupByIpAddress(String ipAddress) {
+        for (ResourceGroup resourceGroup: resourceGroups) {
+            if (resourceGroup.getIpAddress().equals(ipAddress)) {
+                return resourceGroup;
+            }
+        }
+        return null;
+    }
+    public boolean removeResourceGroupByIpAddress(String ipAddress) {
+        for (ResourceGroup resourceGroup: resourceGroups) {
+            if (resourceGroup.getIpAddress().equals(ipAddress)) {
+                resourceGroups.remove(resourceGroup);
+                return true;
+            }
+        }
+        return false;
+    }
+    public void addMemberIntoResourceGroup(ResourceGroup resourceGroup, User user) {
+        resourceGroup.addMember(user);
+    }
+    public User findMemberInResourceGroup(ResourceGroup resourceGroup, User user) {
+        if (resourceGroup.getMembers().contains(user)) {
+            return user;
+        }
+        return null;
+    }
+    public boolean removeMemberInResourceGroup(ResourceGroup resourceGroup, User user) {
+        if (resourceGroup.getMembers().contains(user)) {
+            resourceGroup.removeMember(user);
+            return true;
+        }
+        return false;
+    }
 }

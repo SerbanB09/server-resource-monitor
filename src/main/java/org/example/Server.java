@@ -72,7 +72,7 @@ public class Server {
             if (ipAddress == null || ipAddress.equals("")) {
                 throw new MissingIpAddressException("MissingIpAddressException: Server IP Address was not provided.");
             }
-            if (owner.name == null || owner.name.equals("") || owner.role == null || owner.role.equals("")) {
+            if (owner.getName() == null || owner.getName().equals("") || owner.getRole() == null || owner.getRole().equals("")) {
                 throw new UserException("UserException: Name and role can't be empty.");
             }
             return new Server(this);
