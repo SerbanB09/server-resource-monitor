@@ -4,6 +4,7 @@ public class User {
     private String name;
     private String role;
     private String email;
+    protected ResourceGroup subject;
 
     public User(String name, String role, String email) {
         this.name = name;
@@ -29,6 +30,9 @@ public class User {
     public void setEmail(String email) {
         this.email = email;
     }
+    public void setSubject(ResourceGroup subject) {
+        this.subject = subject;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -36,5 +40,9 @@ public class User {
         if (!(o instanceof User)) return false;
         User user = (User) o;
         return name.equals(user.getName()) && role.equals(user.getRole());
+    }
+
+    public void update() {
+        System.out.println("User " + name + " (" + role + ") received the alert: " + subject.getLastAlert().getMessage());
     }
 }

@@ -7,4 +7,13 @@ public class Admin extends Operator {
         super(name, role, email, department);
         this.clearanceLevel = clearanceLevel;
     }
+
+    @Override
+    public void update() {
+        Alert alert = this.subject.getLastAlert();
+        System.out.println("[ADMIN ALERT] " + super.getName() +
+                " ~ SERVER: " + alert.getIpAddress() +
+                " | ALERT: " + alert.getMessage() +
+                " | SEVERITY: " + alert.getSeverity());
+    }
 }

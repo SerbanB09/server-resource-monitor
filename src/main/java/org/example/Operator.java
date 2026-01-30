@@ -7,4 +7,12 @@ public class Operator extends User {
         super(name, role, email);
         this.department = department;
     }
+
+    @Override
+    public void update() {
+        Alert alert = this.subject.getLastAlert();
+        System.out.println("[OPERATOR INFO] " + super.getName() +
+                " ~ Department: " + department +
+                " | Message: " + alert.getMessage());
+    }
 }

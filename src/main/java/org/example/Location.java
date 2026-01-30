@@ -8,7 +8,11 @@ public class Location {
     private Double longitude;
 
     private Location(Builder builder) {
-
+        this.country = builder.country;
+        this.city = builder.city;
+        this.address = builder.address;
+        this.latitude = builder.latitude;
+        this.longitude = builder.longitude;
     }
 
     public static class Builder {

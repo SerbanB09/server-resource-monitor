@@ -6,6 +6,7 @@ import java.util.List;
 public class ResourceGroup {
     private List<User> members;
     private String ipAddress;
+    private Alert lastAlert;
 
     public ResourceGroup(String ipAddress) {
         this.members = new ArrayList<>();
@@ -23,5 +24,17 @@ public class ResourceGroup {
     }
     public String getIpAddress() {
         return ipAddress;
+    }
+    public Alert getLastAlert() {
+        return lastAlert;
+    }
+    public void setLastAlert(Alert alert) {
+        this.lastAlert = alert;
+        notifyMembers();
+    }
+    public void notifyMembers() {
+        for (User user : members) {
+            user.update();
+        }
     }
 }

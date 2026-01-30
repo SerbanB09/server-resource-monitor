@@ -61,6 +61,7 @@ public class Database {
         return false;
     }
     public void addMemberIntoResourceGroup(ResourceGroup resourceGroup, User user) {
+        user.setSubject(resourceGroup);
         resourceGroup.addMember(user);
     }
     public User findMemberInResourceGroup(ResourceGroup resourceGroup, User user) {
